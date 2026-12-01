@@ -1,0 +1,4238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<NeuroProject>
+  <NetStruct Name="NetStruct">
+    <Layer Size="4" Name="Input">
+      <ActivationFunction Type="ActivationTANH" />
+    </Layer>
+    <HiddenLayers>
+      <ActivationFunction Type="ActivationTANH" />
+      <Layer Size="2">
+        <ActivationFunction Type="ActivationTANH" />
+      </Layer>
+    </HiddenLayers>
+    <Layer Size="1" Name="Output">
+      <ActivationFunction Type="ActivationLinear" />
+    </Layer>
+  </NetStruct>
+  <TrainerConfig Type="ResilientPropagation" Name="TrainerConfig" />
+  <RandomConfig Type="AutoRandomDecorator" Name="RandomConfig" />
+  <DataProcessor Type="BatchDataProcessor" Name="DataProcessor">
+    <DataProcessor Type="SimpleFunctionalPreprocessorLogic" IsUsed="false" CorrelationSelectMode="Mean" />
+    <DataProcessor Type="LinearScale" IsUsed="true" A="-1" B="1">
+      <InC C="1.2256433063704233" D="0.58197099258702811" />
+      <InC C="1.3654243684437748" D="0.97696444836142049" />
+      <InC C="0.43575904742158689" D="0.44965013397550568" />
+      <InC C="1" D="2" />
+      <OutC C="1" D="0.66666666666666663" />
+    </DataProcessor>
+  </DataProcessor>
+  <TrainingStopParams UseIterations="true" Iterations="40" UseTeachError="false" TeachError="0.01" UseTestError="false" TestError="0.01" Name="TrainingStopParams" />
+  <DataSet Name="TrainData">
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.67426619999999993" />
+        <Data Index="1" Value="1.6552996" />
+        <Data Index="2" Value="-0.27807040000000022" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.911863" />
+        <Data Index="1" Value="1.1899334" />
+        <Data Index="2" Value="-0.9810334" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7722718" />
+        <Data Index="1" Value="1.610216" />
+        <Data Index="2" Value="-0.99113599999999979" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7066672" />
+        <Data Index="1" Value="1.6978032" />
+        <Data Index="2" Value="-0.83794420000000014" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3219826" />
+        <Data Index="1" Value="1.4286788" />
+        <Data Index="2" Value="0.9817528000000002" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.3555412" />
+        <Data Index="1" Value="1.3737884" />
+        <Data Index="2" Value="-0.1066962000000002" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.383062" />
+        <Data Index="1" Value="0.5521148" />
+        <Data Index="2" Value="-0.15982059999999981" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2595278" />
+        <Data Index="1" Value="1.4193484" />
+        <Data Index="2" Value="1.8309472" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.320266" />
+        <Data Index="1" Value="1.2130612" />
+        <Data Index="2" Value="1.9752046" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.807912" />
+        <Data Index="1" Value="0.8327074" />
+        <Data Index="2" Value="0.10720480000000029" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8250104" />
+        <Data Index="1" Value="1.5256872" />
+        <Data Index="2" Value="0.155224" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0324804" />
+        <Data Index="1" Value="0.8772564" />
+        <Data Index="2" Value="-0.7006768000000001" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6633914" />
+        <Data Index="1" Value="1.7314702" />
+        <Data Index="2" Value="-0.5284636" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2033944" />
+        <Data Index="1" Value="1.731858" />
+        <Data Index="2" Value="-1.0680788" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.98674959999999989" />
+        <Data Index="1" Value="1.7326458" />
+        <Data Index="2" Value="1.0653874" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.75449" />
+        <Data Index="1" Value="0.6891026" />
+        <Data Index="2" Value="-0.7458961999999999" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.5245644" />
+        <Data Index="1" Value="1.2588976" />
+        <Data Index="2" Value="0.54588000000000036" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.612119" />
+        <Data Index="1" Value="1.066239" />
+        <Data Index="2" Value="-0.7343332" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6688172" />
+        <Data Index="1" Value="1.3913988" />
+        <Data Index="2" Value="0.1931302" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.87215000000000009" />
+        <Data Index="1" Value="0.67901980000000006" />
+        <Data Index="2" Value="0.27741840000000018" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.707881" />
+        <Data Index="1" Value="1.9031892" />
+        <Data Index="2" Value="0.30069980000000029" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6065246" />
+        <Data Index="1" Value="1.3058248" />
+        <Data Index="2" Value="-1.1953082" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0808084" />
+        <Data Index="1" Value="0.88460080000000008" />
+        <Data Index="2" Value="2.535596200000001" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="3.1546460000000009" />
+        <Data Index="1" Value="0.61904980000000009" />
+        <Data Index="2" Value="0.1962075999999999" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6270612000000001" />
+        <Data Index="1" Value="1.0660374" />
+        <Data Index="2" Value="0.87879799999999975" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.576308" />
+        <Data Index="1" Value="0.69751000000000007" />
+        <Data Index="2" Value="-0.4389762" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.4947" />
+        <Data Index="1" Value="0.86781179999999991" />
+        <Data Index="2" Value="-1.0331758" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1839446" />
+        <Data Index="1" Value="2.2171204" />
+        <Data Index="2" Value="1.6268882" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8899142000000001" />
+        <Data Index="1" Value="1.7012024" />
+        <Data Index="2" Value="-0.3091336" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0371824" />
+        <Data Index="1" Value="1.346316" />
+        <Data Index="2" Value="-0.8112882" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7886824" />
+        <Data Index="1" Value="1.08192" />
+        <Data Index="2" Value="-0.49064760000000018" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0197344" />
+        <Data Index="1" Value="1.510382" />
+        <Data Index="2" Value="-0.2932376" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9967756" />
+        <Data Index="1" Value="1.4955938" />
+        <Data Index="2" Value="-0.65583399999999992" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.88377420000000007" />
+        <Data Index="1" Value="1.5396082" />
+        <Data Index="2" Value="-0.4988182" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6387912" />
+        <Data Index="1" Value="1.2517392" />
+        <Data Index="2" Value="-0.5886336" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.57076399999999994" />
+        <Data Index="1" Value="1.1593976" />
+        <Data Index="2" Value="0.38705200000000017" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.070341" />
+        <Data Index="1" Value="1.6318736" />
+        <Data Index="2" Value="-0.81120019999999982" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6353096" />
+        <Data Index="1" Value="1.4465098" />
+        <Data Index="2" Value="-0.5615326" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7591944" />
+        <Data Index="1" Value="0.69887119999999991" />
+        <Data Index="2" Value="0.70222080000000009" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.2182472" />
+        <Data Index="1" Value="1.5160264" />
+        <Data Index="2" Value="1.0603232" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.43762099999999993" />
+        <Data Index="1" Value="1.5026502" />
+        <Data Index="2" Value="-0.2741528000000002" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8286746" />
+        <Data Index="1" Value="1.1028274" />
+        <Data Index="2" Value="-1.0650292" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.087336" />
+        <Data Index="1" Value="2.3421804" />
+        <Data Index="2" Value="0.1103493999999999" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0962302" />
+        <Data Index="1" Value="0.9858808" />
+        <Data Index="2" Value="-1.2548444" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9772412" />
+        <Data Index="1" Value="1.426641" />
+        <Data Index="2" Value="1.6518308" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.507674" />
+        <Data Index="1" Value="0.8558432" />
+        <Data Index="2" Value="0.5506002000000001" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="3.17235" />
+        <Data Index="1" Value="0.68141420000000008" />
+        <Data Index="2" Value="-0.41779100000000019" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2876574" />
+        <Data Index="1" Value="1.7054484" />
+        <Data Index="2" Value="2.4909358" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.85865500000000006" />
+        <Data Index="1" Value="0.9960032" />
+        <Data Index="2" Value="-0.5705618" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6129892" />
+        <Data Index="1" Value="1.183551" />
+        <Data Index="2" Value="-0.13734819999999989" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.74363" />
+        <Data Index="1" Value="0.569955" />
+        <Data Index="2" Value="-0.75237260000000006" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8343442" />
+        <Data Index="1" Value="1.5867168" />
+        <Data Index="2" Value="1.173675" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9092244" />
+        <Data Index="1" Value="1.7448352" />
+        <Data Index="2" Value="0.66263220000000023" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.8531112" />
+        <Data Index="1" Value="1.190479" />
+        <Data Index="2" Value="-0.8356108" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6234176" />
+        <Data Index="1" Value="1.2783236" />
+        <Data Index="2" Value="-0.34308599999999961" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.137151" />
+        <Data Index="1" Value="1.480237" />
+        <Data Index="2" Value="-0.65490599999999977" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8942644" />
+        <Data Index="1" Value="1.57605" />
+        <Data Index="2" Value="0.64619779999999993" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6206174" />
+        <Data Index="1" Value="0.9744196" />
+        <Data Index="2" Value="-0.6817856" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3487762" />
+        <Data Index="1" Value="1.5610118" />
+        <Data Index="2" Value="-0.086497199999999941" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0458628" />
+        <Data Index="1" Value="1.13236" />
+        <Data Index="2" Value="-0.21223559999999991" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.88401620000000014" />
+        <Data Index="1" Value="0.6910514" />
+        <Data Index="2" Value="-0.8683536" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6447142" />
+        <Data Index="1" Value="1.5130678" />
+        <Data Index="2" Value="0.19296480000000019" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.99263200000000007" />
+        <Data Index="1" Value="1.2242958" />
+        <Data Index="2" Value="-0.57228879999999993" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1797686" />
+        <Data Index="1" Value="1.7520574" />
+        <Data Index="2" Value="-0.23166379999999989" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.42899639999999989" />
+        <Data Index="1" Value="1.3552608" />
+        <Data Index="2" Value="0.89916300000000038" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.006295600000001" />
+        <Data Index="1" Value="1.1071326" />
+        <Data Index="2" Value="-0.92626440000000021" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="3.709874" />
+        <Data Index="1" Value="0.734581" />
+        <Data Index="2" Value="-0.7558782" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.44387039999999989" />
+        <Data Index="1" Value="1.1997486" />
+        <Data Index="2" Value="2.975293" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2586028" />
+        <Data Index="1" Value="1.2056128" />
+        <Data Index="2" Value="-1.0519158" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2272918" />
+        <Data Index="1" Value="2.2792076" />
+        <Data Index="2" Value="0.052989999999999871" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0779722" />
+        <Data Index="1" Value="1.4630394" />
+        <Data Index="2" Value="-0.22714719999999991" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9018872" />
+        <Data Index="1" Value="1.1290344" />
+        <Data Index="2" Value="-0.38506719999999989" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2277236" />
+        <Data Index="1" Value="2.421198" />
+        <Data Index="2" Value="-0.83856100000000011" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7862718" />
+        <Data Index="1" Value="1.6248328" />
+        <Data Index="2" Value="-1.193474399999999" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9961904" />
+        <Data Index="1" Value="0.95143020000000011" />
+        <Data Index="2" Value="0.3629043999999999" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.407517" />
+        <Data Index="1" Value="1.0446126" />
+        <Data Index="2" Value="0.044760199999999917" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.362856" />
+        <Data Index="1" Value="1.458023" />
+        <Data Index="2" Value="1.1285226" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9538416" />
+        <Data Index="1" Value="0.825319" />
+        <Data Index="2" Value="-0.09516699999999978" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.665058" />
+        <Data Index="1" Value="0.47077440000000009" />
+        <Data Index="2" Value="0.29489980000000032" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6706492" />
+        <Data Index="1" Value="1.3757494" />
+        <Data Index="2" Value="1.1942836" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8944816" />
+        <Data Index="1" Value="1.4476028" />
+        <Data Index="2" Value="-0.1724998" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.141376" />
+        <Data Index="1" Value="1.3138758" />
+        <Data Index="2" Value="-0.55312119999999987" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.2284356" />
+        <Data Index="1" Value="0.87205860000000013" />
+        <Data Index="2" Value="-0.29573819999999978" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.81096600000000019" />
+        <Data Index="1" Value="1.1067042" />
+        <Data Index="2" Value="1.356377" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9946688" />
+        <Data Index="1" Value="2.2474044" />
+        <Data Index="2" Value="-0.41197339999999982" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6079004" />
+        <Data Index="1" Value="1.0198738" />
+        <Data Index="2" Value="-1.2527356" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6711662" />
+        <Data Index="1" Value="1.2706574" />
+        <Data Index="2" Value="-0.51213300000000006" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.6146168" />
+        <Data Index="1" Value="1.1267498" />
+        <Data Index="2" Value="0.40050879999999972" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7744526" />
+        <Data Index="1" Value="1.0607646" />
+        <Data Index="2" Value="1.3800334" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.754074" />
+        <Data Index="1" Value="0.3740406" />
+        <Data Index="2" Value="0.71368800000000054" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4235666" />
+        <Data Index="1" Value="2.0424356" />
+        <Data Index="2" Value="-1.0034944" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2481016" />
+        <Data Index="1" Value="2.251596" />
+        <Data Index="2" Value="-0.61886899999999989" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.829377" />
+        <Data Index="1" Value="1.4542562" />
+        <Data Index="2" Value="3.1930582" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="3.82432" />
+        <Data Index="1" Value="0.6312618" />
+        <Data Index="2" Value="-0.62487920000000008" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.96205" />
+        <Data Index="1" Value="1.4535542" />
+        <Data Index="2" Value="-0.031980600000000033" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4162964" />
+        <Data Index="1" Value="1.448277" />
+        <Data Index="2" Value="-0.49150420000000022" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.499339" />
+        <Data Index="1" Value="0.94865020000000011" />
+        <Data Index="2" Value="-0.5002452" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2947658" />
+        <Data Index="1" Value="1.795011" />
+        <Data Index="2" Value="0.55068879999999987" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.3877226" />
+        <Data Index="1" Value="1.5973806" />
+        <Data Index="2" Value="0.084477600000000042" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1063114" />
+        <Data Index="1" Value="1.0218338" />
+        <Data Index="2" Value="-1.209658" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.48564303999999991" />
+        <Data Index="1" Value="1.3069018" />
+        <Data Index="2" Value="-1.0584546" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.89670279999999991" />
+        <Data Index="1" Value="1.9551574" />
+        <Data Index="2" Value="-0.82125876" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.67762519999999993" />
+        <Data Index="1" Value="1.0920972" />
+        <Data Index="2" Value="-0.923037" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7064346" />
+        <Data Index="1" Value="1.6294716" />
+        <Data Index="2" Value="-0.41447200000000012" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3021684" />
+        <Data Index="1" Value="1.342857" />
+        <Data Index="2" Value="-0.73693820000000021" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.5262621999999999" />
+        <Data Index="1" Value="1.2632004" />
+        <Data Index="2" Value="-0.040688599999999957" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2687216" />
+        <Data Index="1" Value="1.946532" />
+        <Data Index="2" Value="0.6008854" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.524513" />
+        <Data Index="1" Value="0.9236276" />
+        <Data Index="2" Value="-0.6778104" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9472512" />
+        <Data Index="1" Value="1.3464702" />
+        <Data Index="2" Value="-0.19496339999999979" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0882608" />
+        <Data Index="1" Value="1.2832242" />
+        <Data Index="2" Value="-0.39921900000000021" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7032006" />
+        <Data Index="1" Value="1.4468396" />
+        <Data Index="2" Value="0.44735316" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6622262" />
+        <Data Index="1" Value="1.21487304" />
+        <Data Index="2" Value="-0.74363899999999994" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3456742" />
+        <Data Index="1" Value="1.1204708" />
+        <Data Index="2" Value="0.2401232" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3057078" />
+        <Data Index="1" Value="1.0655846" />
+        <Data Index="2" Value="0.22520340000000011" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.197217" />
+        <Data Index="1" Value="1.411103" />
+        <Data Index="2" Value="0.090161799999999737" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.489676" />
+        <Data Index="1" Value="1.3995142" />
+        <Data Index="2" Value="-0.213886" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="3.579792" />
+        <Data Index="1" Value="0.6941792" />
+        <Data Index="2" Value="1.5328408" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.4195736" />
+        <Data Index="1" Value="0.88673279999999988" />
+        <Data Index="2" Value="2.8856128" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.735702" />
+        <Data Index="1" Value="0.531925" />
+        <Data Index="2" Value="-1.0015906" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1715268" />
+        <Data Index="1" Value="2.1731174" />
+        <Data Index="2" Value="1.203777" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+  </DataSet>
+  <DataSet Name="TestData">
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.573056" />
+        <Data Index="1" Value="1.451686" />
+        <Data Index="2" Value="-0.91940479999999969" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1295372" />
+        <Data Index="1" Value="2.048942" />
+        <Data Index="2" Value="0.12137" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5290388" />
+        <Data Index="1" Value="2.192214" />
+        <Data Index="2" Value="-1.1591106" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3454194" />
+        <Data Index="1" Value="2.50453" />
+        <Data Index="2" Value="-0.6631752" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.8796012" />
+        <Data Index="1" Value="1.270753" />
+        <Data Index="2" Value="0.5751484" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.815032" />
+        <Data Index="1" Value="1.2398836" />
+        <Data Index="2" Value="0.6088482" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2572824" />
+        <Data Index="1" Value="2.371166" />
+        <Data Index="2" Value="-0.47097839999999991" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5079636" />
+        <Data Index="1" Value="1.978942" />
+        <Data Index="2" Value="-1.1138836" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2988818" />
+        <Data Index="1" Value="2.16082" />
+        <Data Index="2" Value="1.387344" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.35204" />
+        <Data Index="1" Value="0.964696" />
+        <Data Index="2" Value="-0.8619382" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4956504" />
+        <Data Index="1" Value="1.1601068" />
+        <Data Index="2" Value="0.85600180000000048" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9334282" />
+        <Data Index="1" Value="1.0774264" />
+        <Data Index="2" Value="0.33554360000000027" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1842748" />
+        <Data Index="1" Value="1.785056" />
+        <Data Index="2" Value="1.5999036" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.47191" />
+        <Data Index="1" Value="0.87200639999999985" />
+        <Data Index="2" Value="-0.60078120000000013" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7791942" />
+        <Data Index="1" Value="2.570232" />
+        <Data Index="2" Value="1.0634708" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.336612" />
+        <Data Index="1" Value="1.2731412" />
+        <Data Index="2" Value="-1.7910378" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.04132" />
+        <Data Index="1" Value="1.5378842" />
+        <Data Index="2" Value="1.0126422" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.067925" />
+        <Data Index="1" Value="1.0552828" />
+        <Data Index="2" Value="0.50343579999999988" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.081652" />
+        <Data Index="1" Value="1.8126492" />
+        <Data Index="2" Value="-0.75240139999999966" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6141944" />
+        <Data Index="1" Value="2.3665958" />
+        <Data Index="2" Value="0.26900280000000021" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.458006" />
+        <Data Index="1" Value="1.4041008" />
+        <Data Index="2" Value="-1.205886" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.362442" />
+        <Data Index="1" Value="2.568328" />
+        <Data Index="2" Value="1.0539052" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3269552" />
+        <Data Index="1" Value="2.1384234" />
+        <Data Index="2" Value="-0.66395120000000007" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2188928" />
+        <Data Index="1" Value="1.882844" />
+        <Data Index="2" Value="-0.81146819999999975" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5031656" />
+        <Data Index="1" Value="1.924732" />
+        <Data Index="2" Value="1.1562748" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.109545999999999" />
+        <Data Index="1" Value="0.95327119999999987" />
+        <Data Index="2" Value="-0.4215663999999999" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3981354" />
+        <Data Index="1" Value="2.237716" />
+        <Data Index="2" Value="-0.54201400000000022" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.480872" />
+        <Data Index="1" Value="2.022886" />
+        <Data Index="2" Value="-0.83958060000000034" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.99189100000000008" />
+        <Data Index="1" Value="2.978002" />
+        <Data Index="2" Value="0.28519919999999988" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.988252" />
+        <Data Index="1" Value="1.7030528" />
+        <Data Index="2" Value="-1.986111" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.368996" />
+        <Data Index="1" Value="1.021138" />
+        <Data Index="2" Value="1.3451094" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.13687" />
+        <Data Index="1" Value="0.7917606" />
+        <Data Index="2" Value="1.347858" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9602028" />
+        <Data Index="1" Value="2.0445144" />
+        <Data Index="2" Value="-0.93351800000000007" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.07989" />
+        <Data Index="1" Value="2.013408" />
+        <Data Index="2" Value="-1.0843116" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.03154" />
+        <Data Index="1" Value="1.0814172" />
+        <Data Index="2" Value="-0.78265379999999962" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7529282" />
+        <Data Index="1" Value="2.535582" />
+        <Data Index="2" Value="0.95012280000000016" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.69829" />
+        <Data Index="1" Value="1.8904966" />
+        <Data Index="2" Value="1.897616" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.867815" />
+        <Data Index="1" Value="0.970199" />
+        <Data Index="2" Value="-0.1922066" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.3990332" />
+        <Data Index="1" Value="1.276101" />
+        <Data Index="2" Value="0.30424979999999979" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3697106" />
+        <Data Index="1" Value="1.0654608" />
+        <Data Index="2" Value="1.1229322" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+  </DataSet>
+  <DataSet Name="CheckData">
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1805452" />
+        <Data Index="1" Value="1.3167862" />
+        <Data Index="2" Value="0.6063314" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.5283" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.4717" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.961732" />
+        <Data Index="1" Value="1.3554006" />
+        <Data Index="2" Value="-0.13624100000000011" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.5524" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.5524" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7952284" />
+        <Data Index="1" Value="1.05377" />
+        <Data Index="2" Value="0.058253999999999813" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.4915" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="2.4915" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5526346" />
+        <Data Index="1" Value="1.4943806" />
+        <Data Index="2" Value="0.74145839999999974" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.5114" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="2.4886" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.76537" />
+        <Data Index="1" Value="0.94483079999999986" />
+        <Data Index="2" Value="0.4806144" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.4333" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.5667" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4629226" />
+        <Data Index="1" Value="0.9823082" />
+        <Data Index="2" Value="0.82053920000000025" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.3531" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.3531" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.90052939999999992" />
+        <Data Index="1" Value="1.2842946" />
+        <Data Index="2" Value="0.7635242000000001" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.1802" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.1802" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.494056" />
+        <Data Index="1" Value="0.7305318" />
+        <Data Index="2" Value="-0.38376520000000031" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.467" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.467" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.760132" />
+        <Data Index="1" Value="1.2491902" />
+        <Data Index="2" Value="-1.274832" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.367" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.633" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.87475180000000008" />
+        <Data Index="1" Value="2.1495838" />
+        <Data Index="2" Value="0.51094180000000011" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.8168" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.8168" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.98516960000000009" />
+        <Data Index="1" Value="1.737266" />
+        <Data Index="2" Value="-0.1993705999999997" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4152" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.4152" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.94186980000000009" />
+        <Data Index="1" Value="1.1412404" />
+        <Data Index="2" Value="-0.75209640000000033" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.2234" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.7766" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.227046" />
+        <Data Index="1" Value="1.2599292" />
+        <Data Index="2" Value="-0.7984612000000002" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.7943" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.7943" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7556204" />
+        <Data Index="1" Value="1.5540816" />
+        <Data Index="2" Value="-0.03288319999999989" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.0546" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.0546" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7589988" />
+        <Data Index="1" Value="1.5917524" />
+        <Data Index="2" Value="-0.22378459999999989" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.3482" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.6518" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1913082" />
+        <Data Index="1" Value="1.4150928" />
+        <Data Index="2" Value="-0.83275360000000009" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.2525" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.2525" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0027048" />
+        <Data Index="1" Value="0.51381240000000006" />
+        <Data Index="2" Value="0.9445776" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.0841" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.0841" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6307928" />
+        <Data Index="1" Value="0.6862152" />
+        <Data Index="2" Value="0.48889239999999978" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.73" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="2.27" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4254958" />
+        <Data Index="1" Value="1.3650628" />
+        <Data Index="2" Value="-0.84137859999999964" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.939" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.939" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0066266" />
+        <Data Index="1" Value="1.8480052" />
+        <Data Index="2" Value="0.060432999999999737" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.0653" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.0653" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.391516" />
+        <Data Index="1" Value="0.67397380000000007" />
+        <Data Index="2" Value="-0.19897279999999989" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.3125" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.6875" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.201254" />
+        <Data Index="1" Value="1.4002268" />
+        <Data Index="2" Value="0.71754219999999991" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.4446" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.4446" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7788088" />
+        <Data Index="1" Value="0.5588794" />
+        <Data Index="2" Value="-0.8350820000000001" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.6832" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.3168" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0499902" />
+        <Data Index="1" Value="1.8850722" />
+        <Data Index="2" Value="1.2199294" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.206" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.206" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9269484" />
+        <Data Index="1" Value="1.341962" />
+        <Data Index="2" Value="0.24291239999999981" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.4594" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.5406" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6172606" />
+        <Data Index="1" Value="1.3743482" />
+        <Data Index="2" Value="0.5849864" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.6852" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.6852" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.83374540000000008" />
+        <Data Index="1" Value="1.361493" />
+        <Data Index="2" Value="-0.3499314" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4456" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.4456" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.99507219999999985" />
+        <Data Index="1" Value="1.3450036" />
+        <Data Index="2" Value="-0.5277476" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.1992" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.8008" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.133643999999999" />
+        <Data Index="1" Value="1.6467726" />
+        <Data Index="2" Value="-0.12820659999999989" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.5153" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.4847" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1853042" />
+        <Data Index="1" Value="1.3135108" />
+        <Data Index="2" Value="0.48687139999999962" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="0.6592" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.6592" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9684286" />
+        <Data Index="1" Value="1.5020788" />
+        <Data Index="2" Value="-1.5683114" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4769" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.5231" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8298224" />
+        <Data Index="1" Value="2.3981338" />
+        <Data Index="2" Value="-0.53365020000000007" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.1532" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.1532" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4729652" />
+        <Data Index="1" Value="1.4129042" />
+        <Data Index="2" Value="0.69739080000000042" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.751" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.751" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.944592" />
+        <Data Index="1" Value="1.2472012" />
+        <Data Index="2" Value="0.06006099999999992" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4717" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.5283" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4725688" />
+        <Data Index="1" Value="1.043976" />
+        <Data Index="2" Value="0.97359119999999977" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.567" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.433" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.265188" />
+        <Data Index="1" Value="1.2915968" />
+        <Data Index="2" Value="0.42859280000000011" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4235" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.4235" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.87047900000000011" />
+        <Data Index="1" Value="0.86418819999999985" />
+        <Data Index="2" Value="-0.94241240000000015" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="3" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.6668" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.3332" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9181296" />
+        <Data Index="1" Value="1.860542" />
+        <Data Index="2" Value="0.0062908000000002628" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.0774" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="1.0774" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8836352" />
+        <Data Index="1" Value="1.2580178" />
+        <Data Index="2" Value="0.040528600000000033" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4858" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.4858" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7596386" />
+        <Data Index="1" Value="1.71911" />
+        <Data Index="2" Value="-0.3743826" />
+        <Data Index="3" Value="0" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="1" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.3641" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0.3641" />
+      </Array>
+    </DataRow>
+  </DataSet>
+  <DataSet Name="CalcData">
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7011" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.451" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7447" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.4846" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.7882" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.5201" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8317" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.5577" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.8753" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.5975" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9188" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.6394" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="0.9623" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.6834" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0059" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.7297" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0494" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.7781" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.0929" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.8286" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.1365" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.8813" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.18" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.936" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2235" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="1.9926" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.2671" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.0511" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3106" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.1112" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3541" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.1729" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.3977" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.2361" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4412" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.3003" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.4847" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.3656" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5283" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.4318" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.5718" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.4984" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6153" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.5653" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.6589" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.6325" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7024" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.6993" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7459" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.7658" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.7895" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.8318" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.833" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.8968" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.8765" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="2.9608" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9201" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.0236" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="1.9636" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.0849" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.0071" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.1445" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.0507" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.2026" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.0942" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.2586" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.1378" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.3129" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.1813" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.3649" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.2248" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.4148" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.2684" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.4627" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.3119" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.5084" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.3554" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.5518" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.399" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.5932" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+    <DataRow>
+      <Array Name="Input">
+        <Data Index="0" Value="2.4425" />
+        <Data Index="1" Value="0.8013522" />
+        <Data Index="2" Value="0.2564386" />
+        <Data Index="3" Value="1" />
+      </Array>
+      <Array Name="Ideal">
+        <Data Index="0" Value="0" />
+      </Array>
+      <Array Name="Calced">
+        <Data Index="0" Value="3.6323" />
+      </Array>
+      <Array Name="Error">
+        <Data Index="0" Value="0" />
+      </Array>
+    </DataRow>
+  </DataSet>
+  <ErrorGraphData Name="ErrorGraphData">
+    <DataSeries Id="TrainError">
+      <Point X="1" Y="76.391871791937731" />
+      <Point X="2" Y="71.643821443804384" />
+      <Point X="3" Y="68.3762403547146" />
+      <Point X="4" Y="65.538964054202864" />
+      <Point X="5" Y="67.734421956188243" />
+      <Point X="6" Y="65.68222947591768" />
+      <Point X="7" Y="65.283426943999274" />
+      <Point X="8" Y="64.8206178284565" />
+      <Point X="9" Y="64.766254101839081" />
+      <Point X="10" Y="64.316035392630056" />
+      <Point X="11" Y="64.323568168873564" />
+      <Point X="12" Y="64.389138340452462" />
+      <Point X="13" Y="64.211178250812878" />
+      <Point X="14" Y="64.133018659678243" />
+      <Point X="15" Y="64.117566661789965" />
+      <Point X="16" Y="64.012907644874986" />
+      <Point X="17" Y="63.937619841250125" />
+      <Point X="18" Y="63.825670549824643" />
+      <Point X="19" Y="63.717757763138458" />
+      <Point X="20" Y="63.616181282366071" />
+      <Point X="21" Y="63.433542291859268" />
+      <Point X="22" Y="63.204291050574788" />
+      <Point X="23" Y="62.920313786803362" />
+      <Point X="24" Y="62.558749660026983" />
+      <Point X="25" Y="62.102502294647742" />
+      <Point X="26" Y="61.561359965623886" />
+      <Point X="27" Y="60.960857667449922" />
+      <Point X="28" Y="60.40904628293292" />
+      <Point X="29" Y="59.90182295320944" />
+      <Point X="30" Y="59.609682069292433" />
+      <Point X="31" Y="59.092181283481516" />
+      <Point X="32" Y="58.817190933039456" />
+      <Point X="33" Y="58.994636350139672" />
+      <Point X="34" Y="58.528340664007438" />
+      <Point X="35" Y="58.298050533568748" />
+      <Point X="36" Y="58.184876395738364" />
+      <Point X="37" Y="58.123752839838069" />
+      <Point X="38" Y="57.886006018691717" />
+      <Point X="39" Y="57.698618816514127" />
+      <Point X="40" Y="57.514422043244039" />
+    </DataSeries>
+    <DataSeries Id="TestError">
+      <Point X="1" Y="64.850254909769433" />
+      <Point X="2" Y="63.440445258845571" />
+      <Point X="3" Y="65.037368515182365" />
+      <Point X="4" Y="68.156038967846115" />
+      <Point X="5" Y="68.548559005768965" />
+      <Point X="6" Y="63.196012021024231" />
+      <Point X="7" Y="65.973447578461858" />
+      <Point X="8" Y="63.907066626682266" />
+      <Point X="9" Y="66.779263170395907" />
+      <Point X="10" Y="66.6136915653741" />
+      <Point X="11" Y="67.107454575134241" />
+      <Point X="12" Y="65.827375429975831" />
+      <Point X="13" Y="67.4034101584433" />
+      <Point X="14" Y="67.5238556940495" />
+      <Point X="15" Y="67.6257381339773" />
+      <Point X="16" Y="67.262074283148351" />
+      <Point X="17" Y="67.253425464433008" />
+      <Point X="18" Y="67.897358940355772" />
+      <Point X="19" Y="67.287819638076883" />
+      <Point X="20" Y="67.858446791337428" />
+      <Point X="21" Y="67.496869092552" />
+      <Point X="22" Y="67.213565234242822" />
+      <Point X="23" Y="67.208866576612422" />
+      <Point X="24" Y="66.831434910295087" />
+      <Point X="25" Y="66.725277875916177" />
+      <Point X="26" Y="66.480300826793709" />
+      <Point X="27" Y="66.273982239335027" />
+      <Point X="28" Y="66.608193798001139" />
+      <Point X="29" Y="66.433933993373884" />
+      <Point X="30" Y="68.065402391329215" />
+      <Point X="31" Y="67.899912624497773" />
+      <Point X="32" Y="68.38454564759175" />
+      <Point X="33" Y="69.17734782001763" />
+      <Point X="34" Y="68.794758187273672" />
+      <Point X="35" Y="69.2533456707736" />
+      <Point X="36" Y="69.946214646065812" />
+      <Point X="37" Y="70.410475259860135" />
+      <Point X="38" Y="70.475840633036427" />
+      <Point X="39" Y="71.046280786571955" />
+      <Point X="40" Y="71.617075738302077" />
+    </DataSeries>
+  </ErrorGraphData>
+  <TrainStatus TotalIterations="40" Name="NetData">
+    <Array Name="Weigths">
+      <Data Index="0" Value="1.0479310264230977" />
+      <Data Index="1" Value="0.720308194608707" />
+      <Data Index="2" Value="0.08498606797370202" />
+      <Data Index="3" Value="1.6754769505746536" />
+      <Data Index="4" Value="-0.55500967067877582" />
+      <Data Index="5" Value="0.032628535688057028" />
+      <Data Index="6" Value="0.40508043278081607" />
+      <Data Index="7" Value="-0.25518493813575821" />
+      <Data Index="8" Value="0.06273235965577241" />
+      <Data Index="9" Value="0.54691194718046565" />
+      <Data Index="10" Value="-3.7257495554357267" />
+      <Data Index="11" Value="0.4808087118745884" />
+      <Data Index="12" Value="0.087927600188496019" />
+    </Array>
+  </TrainStatus>
+</NeuroProject>

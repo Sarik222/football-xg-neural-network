@@ -1,6 +1,8 @@
+"""Учебные опыты с распознаванием букв и умножением."""
+
 import json
 import numpy as np
-from study import ROOT, OUT, fit_network, predict
+from study import OUT, fit_network, predict
 
 x0 = np.array([(a,b) for a in range(1,11) for b in range(1,11)],dtype=float)
 y = x0.prod(axis=1)
@@ -12,6 +14,7 @@ p = predict(x[test],model)/3*100
 p_linear=np.c_[np.ones(sum(test)),x[test]]@np.linalg.lstsq(
     np.c_[np.ones(sum(~test)),x[~test]],y[~test],rcond=None)[0]
 
+# Задаю три буквы в виде сетки из нулей и единиц.
 glyphs = [
     ['01110','10001','10001','11111','10001','10001','10001'],
     ['11110','10001','10001','11110','10001','10001','11110'],
@@ -33,6 +36,7 @@ for label, prototype in enumerate(glyphs):
             variant=prototype.copy()
             variant[list(key)] = 1-variant[list(key)]
             samples.append((np.r_[variant,1], label, count))
+# Обучаю на вариантах с одной изменённой клеткой.
 train = [(x,y) for x,y,n in samples if n==1]
 for epoch in range(60):
     for i in rng.permutation(len(train)):

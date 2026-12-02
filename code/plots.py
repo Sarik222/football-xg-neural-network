@@ -1,3 +1,5 @@
+"""Диаграммы проверки модели и сценарные кривые по двум матчам."""
+
 import json
 from pathlib import Path
 
@@ -5,8 +7,9 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parent/'results'
-summary = json.loads((ROOT/'summary.json').read_text(encoding='utf-8'))
+from study import OUT
+
+CHARTS = OUT / 'charts'
 FONT = Path('C:/Windows/Fonts')
 BLUE, COPPER, GREY = '#214f78','#9b4b1f','#56616b'
 DARK, GRID = '#20272f','#dce2e7'
@@ -43,21 +46,24 @@ class Plot:
         self.d.line((a,b,a,d,c,d),fill=GREY,width=2)
         return x,y
 
-    def save(self,name):
-        self.image.save(ROOT/name,dpi=(220,220))
+    def save(self,path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.image.save(path,dpi=(220,220))
 
 
 def freeze():
     p=Plot(1440,633)
+    summary = json.loads((OUT/'summary.json').read_text(encoding='utf-8'))
     p.label(67,23,'Прогноз очков',27,'lt',bold=True)
     p.label(780,23,'Прогноз очков',27,'lt',bold=True)
     for i,club in enumerate(['Arsenal','Everton']):
-        sheet=pd.read_csv(ROOT/f'freeze_{club}.csv')
+        sheet=pd.read_csv(OUT/f'freeze_{club}.csv')
         start=68+712*i
         c=(BLUE,COPPER)[i]
         p.label(start+292,60,('Арсенал - Борнмут','Эвертон - Ливерпуль')[i],30,'mm',bold=True)
         args=((.65,2.50),(.9,2.25),[.8,1.2,1.6,2.,2.4],[1.,1.4,1.8,2.2])
         x,y=p.axes((start,89,start+585,355),*args)
+        # Показываю кривую там, где нашлось хотя бы 20 похожих строк.
         supported=sheet.n>=20
         anchor=summary['scenarios'][i]['anchor'][0]
         p.d.line((x(anchor),89,x(anchor),355),fill='#a2aab2',width=3)
@@ -75,12 +81,14 @@ def freeze():
             p.d.rectangle((x(r.xg)-4,n(r.n),x(r.xg)+4,544),fill=c if r.n>=20 else '#b77f70')
         p.d.line((start,n(20),start+585,n(20)),fill=GREY,width=2)
         p.label(start+292,611,'Средние свои xG за 5 матчей',26,'mm')
-    p.save('freeze.png')
+    p.save(CHARTS/'freeze.png')
 
 
 def diagnostics():
     p=Plot(1440,530)
-    rows=pd.read_csv(ROOT/'test_predictions.csv')
+    summary = json.loads((OUT/'summary.json').read_text(encoding='utf-8'))
+    rows=pd.read_csv(OUT/'test_predictions.csv')
+    # Делю тестовые строки на пять групп по величине прогноза.
     rows['bin']=pd.qcut(rows.prediction_nn,5,labels=False)
     means=rows.groupby('bin')[['points','prediction_nn']].mean()
     p.label(104,33,'Факт и прогноз по пяти группам теста',30,'lt',bold=True)
@@ -97,7 +105,7 @@ def diagnostics():
         p.label(769,at,name,25,'lt')
         p.d.rectangle((769,at+35,769+delta*21200,at+66),fill=BLUE)
         p.label(781+delta*21200,at+48,number(delta,3),25)
-    p.save('diagnostics.png')
+    p.save(CHARTS/'diagnostics.png')
 
 
 if __name__=='__main__':

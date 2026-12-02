@@ -1,3 +1,5 @@
+"""Подготовка матчей, обучение трёх моделей и проверка на отложенных сезонах."""
+
 import json
 from collections import defaultdict, deque
 from pathlib import Path
@@ -6,16 +8,17 @@ import numpy as np
 import pandas as pd
 from xlsxwriter import Workbook
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
 OUT = ROOT / 'results'
-OUT.mkdir(exist_ok=True)
+SIM_TABLES = ROOT / 'neurosimulator' / 'tables'
 FEATURES = ['xg_for_5', 'xg_against_5', 'opponent_xg_diff_5', 'home']
 LABELS = ['Свои xG', 'xG соперников', 'Форма соперника', 'Дом']
 SEEDS = range(25)
 
 
 def prepare():
-    raw = pd.concat([pd.read_csv(x) for x in sorted((ROOT/'raw').glob('epl_*.csv'))])
+    raw = pd.concat([pd.read_csv(x) for x in sorted((DATA/'raw').glob('epl_*.csv'))])
     cols = ['season','date','fixture_id','home','away','score',
             'home_published_xg','away_published_xg']
     data = raw[cols].drop_duplicates()
@@ -26,6 +29,7 @@ def prepare():
     data = data.sort_values(['season','date','fixture_id'])
     records = []
     skipped = 0
+    # В каждом сезоне начинаю считать историю заново.
     for season, games in data.groupby('season'):
         memory = defaultdict(lambda: deque(maxlen=5))
         for _, day in games.groupby('date'):
@@ -43,6 +47,7 @@ def prepare():
                 else:
                     skipped += 1
                 updates.extend([(h,(hx,ax)),(a,(ax,hx))])
+            # Добавляю матчи в историю только после обработки всей даты.
             for club, observation in updates:
                 memory[club].append(observation)
     assert 2*(len(data)-skipped) == len(records)
@@ -50,7 +55,7 @@ def prepare():
 
 
 def fit_network(x, y, width, seed, penalty):
-    # A tanh hidden layer and a linear output. The target is divided by three.
+    # Начальные веса случайные, смещения заданы отдельно.
     rng = np.random.default_rng(seed)
     w = rng.normal(0, 0.3, (x.shape[1], width))
     bias = np.zeros(width)
@@ -61,9 +66,11 @@ def fit_network(x, y, width, seed, penalty):
     s = [np.zeros_like(p) for p in params]
     learning = []
     for epoch in range(1, 401):
+        # Скрытые нейроны и прогноз на обучающих строках.
         a = np.tanh(x @ w + bias)
         error = a @ v + c - y
         learning.append(float(np.sqrt(np.mean(error**2))*3))
+        # Ошибка идёт назад по слоям. Штраф применяется только к весам.
         dy = 2*error/len(y)
         dh = (dy[:, None]*v)*(1-a*a)
         grads = (x.T @ dh + 2*penalty*w, dh.sum(axis=0),
@@ -85,7 +92,8 @@ def metrics(y, p):
 
 
 def export_simulator(parts, curves):
-    workbook = Workbook(OUT/'Nsim_input.xlsx')
+    SIM_TABLES.mkdir(parents=True, exist_ok=True)
+    workbook = Workbook(SIM_TABLES/'Nsim_input.xlsx')
     blank = workbook.add_format()
     for name, part in zip(['O','V','T'], parts):
         sheet = workbook.add_worksheet(name)
@@ -105,15 +113,18 @@ def export_simulator(parts, curves):
 
 def main():
     data, skipped = prepare()
-    data.to_csv(OUT/'dataset.csv', index=False)
+    OUT.mkdir(exist_ok=True)
+    data.to_csv(DATA/'dataset.csv', index=False)
     train = data[data.season <= 2023]
     val = data[data.season == 2024]
     test = data[data.season == 2025].copy()
     parts = (train,val,test)
     x0 = train[FEATURES].to_numpy()
+    # Среднее и разброс считаю только по обучающим матчам.
     mu, sigma = x0.mean(axis=0), x0.std(axis=0)
     x, xv, xt = [(p[FEATURES].to_numpy()-mu)/sigma for p in parts]
     y, yv, yt = [p.points.to_numpy() for p in parts]
+    # Сравниваю настройки на проверочном сезоне.
     tuning = []
     for width in (2,4,8):
         for penalty in (.003,.02):
@@ -121,6 +132,7 @@ def main():
             p = np.mean([predict(xv,n) for n in models], axis=0)
             tuning.append({'width':width,'l2':penalty,**metrics(yv,p)})
     best = min(tuning,key=lambda row:row['rmse'])
+    # Повторяю обучение с разными весами и усредняю прогноз.
     trained = [fit_network(x,y/3,best['width'],k,best['l2']) for k in SEEDS]
     models, learning = zip(*trained)
     network = lambda z: np.mean([predict(z,n) for n in models],axis=0)
@@ -134,6 +146,7 @@ def main():
     test['prediction_linear'] = lp(xt)
     test.to_csv(OUT/'test_predictions.csv',index=False)
     pd.DataFrame({'epoch':np.arange(1,401),'avg_train_rmse':np.mean(learning,axis=0)}).to_csv(OUT/'learning.csv',index=False)
+    # Убираю по одному входу и заново обучаю сеть для сравнения.
     ablation = {}
     for j,key in enumerate(FEATURES):
         cols = np.arange(len(FEATURES)) != j

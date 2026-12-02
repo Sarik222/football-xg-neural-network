@@ -1,14 +1,17 @@
+"""Сравнение атаки и обороны при изменении одного входа за раз."""
+
 import json
 
 import numpy as np
 import pandas as pd
 
-from study import FEATURES, OUT, SEEDS, fit_network, predict
+from study import DATA, FEATURES, OUT, SEEDS, fit_network, predict
 
 STEP = 0.20
 MIN_NEIGHBOURS = 20
 
 def comparable_rows(point, varied, train_x, sigma):
+    # Для изменённого входа беру допуск 0,10. Остальные проверяю по их разбросу.
     widths = sigma[:3].copy()
     if varied < 3:
         widths[varied] = 0.10
@@ -19,7 +22,7 @@ def forecast(points, models, mu, sigma):
     return np.array([predict((points-mu)/sigma, model) for model in models])
 
 def main():
-    dataset = pd.read_csv(OUT/'dataset.csv')
+    dataset = pd.read_csv(DATA/'dataset.csv')
     train = dataset[dataset.season <= 2023]
     test = dataset[dataset.season == 2025].copy()
     x = train[FEATURES].to_numpy()
@@ -40,6 +43,7 @@ def main():
         a = anchors[i]
         record = {'date':row.date,'fixture_id':row.fixture_id,'club':row.club,
                   'opponent':row.opponent,'home':row.home,'base':reference[:,i].mean()}
+        # Каждый сценарий начинаю с исходных данных матча.
         for j, sign in enumerate((1,-1,-1,1)):
             original, changed = a.copy(), a.copy()
             if j < 3:
@@ -69,6 +73,7 @@ def main():
     result.to_csv(OUT/'freeze_all_effects.csv',index=False)
     pd.DataFrame(trajectories).to_csv(OUT/'freeze_all_scenarios.csv',index=False)
     left,right=FEATURES[:2]
+    # Сравниваю атаку и оборону на тех строках, где хватает примеров для обеих.
     supported = result[result[f'{left}_supported'] & result[f'{right}_supported']]
     contrast = supported[f'{left}_delta']-supported[f'{right}_delta']
     check = {

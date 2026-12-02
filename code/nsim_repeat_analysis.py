@@ -46,15 +46,12 @@ pred_venue=np.array([target[train[:,3]==home].mean() for home in test[:,3]])
 def errors(p):
     error=p-truth
     return {'mae':float(np.abs(error).mean()),'rmse':float(np.sqrt(np.mean(error**2)))}
-sigma=train[:,1:3].std(0)
-context=(np.abs(train[:,1:3]-sc[0,1:3])<=sigma).all(1)&(train[:,3]==sc[0,3])
-similar=((np.abs(train[:,0,None]-sc[:,0])<=.1)&context[:,None]).sum(0)
 ref=pd.read_csv(OUT/'freeze_Arsenal.csv')
 assert np.allclose(ref.xg,sc[:,0])
-pd.DataFrame({'xg':sc[:,0],'nsim_40':pred,'n_trial':similar,'python_full':ref['mean'],'n_full':ref.n}).to_csv(root/'nsim_arsenal_forecast.csv',index=False)
+pd.DataFrame({'xg':sc[:,0],'nsim_40':pred,'python_full':ref['mean']}).to_csv(root/'nsim_arsenal_forecast.csv',index=False)
 out={'simulator':errors(pred_test),'venue':errors(pred_venue),'linear':errors(linear),
      'scenario_xg':sc[[0,2,-1],0].tolist(),'scenario_prediction':pred[[0,2,-1]].tolist(),
-     'scenario_max_similar':int(similar.max()),'scenario_outside_0_3':int(((pred<0)|(pred>3)).sum()),
+     'scenario_outside_0_3':int(((pred<0)|(pred>3)).sum()),
      'scenario_prediction_at_1_5':float(pred[np.argmin(abs(sc[:,0]-1.5))])}
 (root/'nsim_repeat_summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
 pfig=Plot(1440,615)
@@ -63,8 +60,7 @@ x,y=pfig.axes((90,83,1330,455),(.65,2.50),(1,4),[.8,1.2,1.6,2.,2.4],[1,2,3,4],1,
 pfig.d.line((90,y(3),1330,y(3)),fill=GREY,width=3)
 pfig.label(1320,y(3)+18,'3 очка',22,'rt',color=GREY)
 pfig.d.line(list(zip(map(x,sc[:,0]),map(y,pred))),fill=COPPER,width=7)
-mask=ref.n>=20
-pfig.d.line(list(zip(map(x,ref.xg[mask]),map(y,ref['mean'][mask]))),fill=BLUE,width=7)
+pfig.d.line(list(zip(map(x,ref.xg),map(y,ref['mean']))),fill=BLUE,width=7)
 pfig.label(709,514,'Средние свои xG за 5 матчей',26,'mm')
 pfig.d.line((253,567,309,567),fill=COPPER,width=6)
 pfig.label(323,567,'Нейросимулятор 5, 120 строк',25)

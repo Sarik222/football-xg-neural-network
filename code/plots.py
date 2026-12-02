@@ -52,7 +52,7 @@ class Plot:
 
 
 def freeze():
-    p=Plot(1440,633)
+    p=Plot(1440,449)
     summary = json.loads((OUT/'summary.json').read_text(encoding='utf-8'))
     p.label(67,23,'Прогноз очков',27,'lt',bold=True)
     p.label(780,23,'Прогноз очков',27,'lt',bold=True)
@@ -63,24 +63,15 @@ def freeze():
         p.label(start+292,60,('Арсенал - Борнмут','Эвертон - Ливерпуль')[i],30,'mm',bold=True)
         args=((.65,2.50),(.9,2.25),[.8,1.2,1.6,2.,2.4],[1.,1.4,1.8,2.2])
         x,y=p.axes((start,89,start+585,355),*args)
-        # Показываю кривую там, где нашлось хотя бы 20 похожих строк.
-        supported=sheet.n>=20
         anchor=summary['scenarios'][i]['anchor'][0]
         p.d.line((x(anchor),89,x(anchor),355),fill='#a2aab2',width=3)
-        for ok, block in sheet.groupby((supported!=supported.shift()).cumsum()):
-            if (block.n>=20).all() and len(block)>1:
-                high=[(x(r.xg),y(r.q90)) for r in block.itertuples()]
-                low=[(x(r.xg),y(r.q10)) for r in reversed(list(block.itertuples()))]
-                p.d.polygon(high+low,fill='#aebdcc')
-                p.d.line([(x(r.xg),y(r.mean)) for r in block.itertuples()],fill=c,width=6)
-        for r in sheet[~supported].itertuples():
-            p.label(x(r.xg),340,'×',27,'mm',color=COPPER)
-        p.label(start,416,'Похожие строки обучения',22,'ls')
-        x,n=p.axes((start,431,start+585,544),args[0],(0,255),args[2],[0,100,200],1,0)
-        for r in sheet.itertuples():
-            p.d.rectangle((x(r.xg)-4,n(r.n),x(r.xg)+4,544),fill=c if r.n>=20 else '#b77f70')
-        p.d.line((start,n(20),start+585,n(20)),fill=GREY,width=2)
-        p.label(start+292,611,'Средние свои xG за 5 матчей',26,'mm')
+        # Строю прогноз на всей сетке значений xG.
+        points=list(sheet.itertuples())
+        high=[(x(r.xg),y(r.q90)) for r in points]
+        low=[(x(r.xg),y(r.q10)) for r in reversed(points)]
+        p.d.polygon(high+low,fill='#aebdcc')
+        p.d.line([(x(r.xg),y(r.mean)) for r in points],fill=c,width=6)
+        p.label(start+292,416,'Средние свои xG за 5 матчей',26,'mm')
     p.save(CHARTS/'freeze.png')
 
 

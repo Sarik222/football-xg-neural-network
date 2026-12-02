@@ -167,24 +167,19 @@ def main():
         scen = np.repeat(anchor[None,:],len(grid),axis=0)
         scen[:,0] = grid
         inputs[club] = scen
-        context = ((np.abs((x0[:,1:3]-anchor[1:3])/sigma[1:3])<=1).all(axis=1)
-                   & (x0[:,3]==anchor[3]))
-        counts = ((np.abs(x0[:,0,None]-grid[None,:])<=.10)&context[:,None]).sum(axis=0)
         values = np.array([predict((scen-mu)/sigma,n) for n in models])
-        curve = pd.DataFrame({'xg':grid,'n':counts,'mean':values.mean(axis=0),
+        curve = pd.DataFrame({'xg':grid,'mean':values.mean(axis=0),
                               'q10':np.quantile(values,.10,axis=0),
                               'q90':np.quantile(values,.90,axis=0)})
         for k, values_k in enumerate(values):
             curve[f'seed_{k}'] = values_k
         curve.to_csv(OUT/f'freeze_{club}.csv',index=False)
-        good = curve[curve.n>=20]
-        lo, hi = good.iloc[0],good.iloc[-1]
+        lo, hi = curve.iloc[0],curve.iloc[-1]
         contrast = values[:,hi.name]-values[:,lo.name]
         clauses.append({'club':club,'rival':rival,'date':row.date,'anchor':anchor.tolist(),
-                        'lo':lo[['xg','mean','q10','q90','n']].to_dict(),
-                        'hi':hi[['xg','mean','q10','q90','n']].to_dict(),
-                        'delta':float(contrast.mean()),'delta_q10q90':np.quantile(contrast,[.10,.90]).tolist(),
-                        'unsupported':int((counts<20).sum())})
+                        'lo':lo[['xg','mean','q10','q90']].to_dict(),
+                        'hi':hi[['xg','mean','q10','q90']].to_dict(),
+                        'delta':float(contrast.mean()),'delta_q10q90':np.quantile(contrast,[.10,.90]).tolist()})
     iqr = train[FEATURES[:3]].quantile([.25,.75])
     lo = iqr.loc[.25]-1.5*(iqr.loc[.75]-iqr.loc[.25])
     hi = iqr.loc[.75]+1.5*(iqr.loc[.75]-iqr.loc[.25])

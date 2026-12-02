@@ -54,7 +54,7 @@ def prepare():
     return pd.DataFrame(records, columns=['season','date','fixture_id','club','opponent',*FEATURES,'points']), skipped
 
 
-def fit_network(x, y, width, seed, penalty):
+def fit_network(x, y, width, seed, penalty, observe=None):
     # Начальные веса случайные, смещения заданы отдельно.
     rng = np.random.default_rng(seed)
     w = rng.normal(0, 0.3, (x.shape[1], width))
@@ -65,6 +65,8 @@ def fit_network(x, y, width, seed, penalty):
     m = [np.zeros_like(p) for p in params]
     s = [np.zeros_like(p) for p in params]
     learning = []
+    if observe is not None:
+        observe(0, params)
     for epoch in range(1, 401):
         # Скрытые нейроны и прогноз на обучающих строках.
         a = np.tanh(x @ w + bias)
@@ -79,6 +81,8 @@ def fit_network(x, y, width, seed, penalty):
             m[i] = 0.9*m[i] + 0.1*g
             s[i] = 0.999*s[i] + 0.001*g*g
             p -= 0.012*(m[i]/(1-0.9**epoch))/(np.sqrt(s[i]/(1-0.999**epoch))+1e-8)
+        if observe is not None:
+            observe(epoch, params)
     return params, learning
 
 
